@@ -1,5 +1,7 @@
 # Liquidator
 
+![CI](https://github.com/loxlid/liquidator/actions/workflows/ci.yml/badge.svg) ![Rust](https://img.shields.io/badge/Rust-000000?logo=rust&logoColor=white) ![Tests](https://img.shields.io/badge/tests-20%20passing-success) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+
 An off-chain **lending-protocol liquidation keeper** skeleton for Ethereum / EVM chains. It scans borrow positions, computes each account's **health factor**, and plans **gas-aware, profitable liquidations** for the accounts that have gone underwater.
 
 > ⚠️ **Educational / demo skeleton.** Defaults to **dry-run** and never executes a real transaction. Liquidations are a protocol-sanctioned mechanism (Aave/Compound open underwater positions to anyone), but running a keeper for real carries financial and operational risk. Never commit a private key. **Nothing here is financial advice.**
