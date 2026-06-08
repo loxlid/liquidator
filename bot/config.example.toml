@@ -1,0 +1,45 @@
+# LIQUIDATOR configuration.
+#
+# Copy to `config.toml` and adjust. RPC URLs may use ${ENV_VAR} placeholders,
+# resolved from the environment at startup.
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# SECURITY
+# ─────────────────────────────────────────────────────────────────────────────
+#   * `dry_run = true` (below) keeps the keeper fully passive: it scans, scores
+#     account health, and plans, but NEVER broadcasts a transaction. Default.
+#   * A private key is NEVER read from this file. The (dormant) live path reads
+#     it only from the LIQUIDATOR_PRIVATE_KEY environment variable. Do not
+#     commit keys anywhere.
+# ─────────────────────────────────────────────────────────────────────────────
+
+dry_run = true                  # passive scan/score/plan only — no transactions
+min_profit_usd = 25.0           # minimum net (post-gas) USD profit to fire
+max_gas_usd = 200.0             # reject plans whose gas estimate exceeds this
+min_health_factor_trigger = 1.0 # protocol rule: HF < 1.0 is liquidatable
+gas_price_gwei = 15.0           # gas price assumption for the cost model
+gas_units = 450000.0            # assumed gas for a single liquidationCall
+eth_price_usd = 3000.0          # ETH price used to price gas in USD
+poll_interval_ms = 2000         # delay between scan cycles
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CHAINS — lending markets whose borrow positions we monitor.
+# Addresses below are real Ethereum mainnet deployments; verify before any use.
+# ─────────────────────────────────────────────────────────────────────────────
+[[chains]]
+name = "ethereum"
+chain_id = 1
+rpc_url = "${ETH_RPC_URL}"
+gas_symbol = "ETH"
+
+  [[chains.markets]]
+  name = "aave_v3"
+  kind = "aave_v3"
+  pool = "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2"          # Aave v3 Pool
+  data_provider = "0x7B4EB56E7CD4b454BA8ff71E4518426369a138a3" # PoolDataProvider
+
+  [[chains.markets]]
+  name = "compound_v2"
+  kind = "compound_v2"
+  pool = "0x3d9819210A31b4961b30EF54bE2aeD79B9c9Cd3B"          # Comptroller
+  data_provider = "0x65c816077C29b557BEE980ae3cC2dCE80204A0C5" # Compound Oracle
